@@ -1,0 +1,52 @@
+.pixel-art-body {
+    background-color: #D6EBFF; /* Lighter Blue */
+    color: #333; /* Dark text color for contrast */
+}
+
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(82, 20px);
+    grid-template-rows: repeat(80, 20px);
+    border: 1px solid #ccc;
+}
+
+.pixel {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 1px solid #eee;
+}
+
+
+
+.controls {
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+header, .controls {
+    position: relative;
+    z-index: 1;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.home-btn img {
+    width: 50px;
+    height: 50px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#game-container {
+    position: relative;
+}

@@ -1,0 +1,353 @@
+/* ===================================
+   SHARED STYLES - Used by ALL Pages
+   ===================================
+
+   This file contains the foundation for the entire arcade.
+   Colors, fonts, scanlines, navigation, and common components.
+   Any changes here affect EVERY page!
+*/
+
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+
+/* ===== CSS VARIABLES (Color Scheme) ===== */
+:root {
+  --bg: #0a0a0f;        /* Dark purple background */
+  --card: #12121a;      /* Card/panel background */
+  --border: #2a2a3a;    /* Border color */
+  --text: #e0e0f0;      /* Main text color */
+  --dim: #6666aa;       /* Dimmed text color */
+}
+
+/* ===== RESET STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY BASE ===== */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== SCANLINE OVERLAY (CRT Screen Effect) ===== */
+/* This creates the retro arcade screen look with horizontal lines */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== NAVIGATION BAR (Top bar on game pages) ===== */
+nav {
+  width: 100%;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav span {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  margin: 18px 0 6px;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--dim);
+  font-size: 11px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ===== PANELS (Sidebar boxes) ===== */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 2px;
+}
+
+.panel-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* ===== COMMON BUTTONS ===== */
+.action-btn {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-radius: 2px;
+  margin-bottom: 6px;
+}
+
+.action-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.action-btn.red {
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.action-btn.red:hover:not(:disabled) {
+  background: #ff4444;
+  color: #fff;
+}
+
+.tool-btn {
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  margin: 3px;
+}
+
+.tool-btn.active,
+.tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ===== FORM INPUTS ===== */
+label {
+  font-size: 11px;
+  color: var(--dim);
+  display: block;
+  margin-bottom: 4px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+input[type="color"] {
+  width: 36px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 2px;
+}
+
+select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px;
+  width: 100%;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ===== HOW TO PLAY BUTTON (Nav) ===== */
+.help-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.help-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ===== HOW TO PLAY MODAL ===== */
+.help-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.help-overlay.open {
+  display: flex;
+}
+
+.help-box {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.help-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.help-close {
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.help-close:hover { color: var(--text); }
+
+.help-content {
+  padding: 18px 20px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.help-content h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--accent);
+  margin: 16px 0 8px;
+  letter-spacing: 1px;
+}
+
+.help-content h2:first-child { margin-top: 0; }
+
+.help-content p {
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+
+.help-content ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.help-content ul li {
+  padding: 3px 0 3px 14px;
+  color: var(--dim);
+  position: relative;
+}
+
+.help-content ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.help-content .tip {
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid var(--accent);
+  padding: 8px 12px;
+  margin: 10px 0;
+  color: var(--dim);
+  font-size: 10px;
+}
+
+.help-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 10px;
+}
+
+.help-content th {
+  text-align: left;
+  color: var(--accent);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.help-content td {
+  padding: 5px 6px;
+  color: var(--dim);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}

@@ -1,0 +1,335 @@
+/* ===================================
+   BATTLE TACTICS GAME STYLES
+   ===================================
+
+   Styles specific to the Battle Tactics game.
+   Includes: battlefield grid, cell animations, HP bars, unit buttons.
+*/
+
+/* ===== ACCENT COLOR (Blue for Battle) ===== */
+:root {
+  --accent: #4488ff;
+}
+
+/* ===== GAME LAYOUT ===== */
+.game-wrap {
+  width: 100%;
+  max-width: 960px;
+  padding: 0 14px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ===== PHASE BANNER ===== */
+.phase-banner {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  text-align: center;
+  width: 100%;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ===== BATTLEFIELD ===== */
+.battlefield-wrap {
+  background: var(--card);
+  border: 2px solid var(--border);
+  padding: 10px;
+  border-radius: 2px;
+}
+
+.battlefield {
+  display: grid;
+  gap: 2px;
+  background: #0d0d0d;
+}
+
+.cell {
+  width: 52px;
+  height: 52px;
+  background: #111820;
+  border: 1px solid #1a2030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s;
+  border-radius: 2px;
+}
+
+.cell:hover {
+  background: #1a2840;
+}
+
+.cell.player-zone {
+  background: #001830;
+  border-color: #004488;
+}
+
+.cell.enemy-zone {
+  background: #1a0000;
+  border-color: #440000;
+}
+
+.cell.occupied {
+  cursor: default;
+}
+
+/* ===== HP BARS ===== */
+.cell .hp-bar {
+  position: absolute;
+  bottom: 2px;
+  left: 3px;
+  right: 3px;
+  height: 3px;
+  background: #ff2222;
+  border-radius: 1px;
+  transition: all 0.3s;
+}
+
+.cell .hp-fill {
+  height: 100%;
+  background: #44ff44;
+  border-radius: 1px;
+  transition: width 0.3s;
+}
+
+/* ===== CELL ANIMATIONS ===== */
+.cell.shaking {
+  animation: shake 0.3s ease;
+}
+
+.cell.dying {
+  animation: deathAnim 0.5s forwards;
+}
+
+.cell.attacking {
+  animation: attackAnim 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes deathAnim {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.1); }
+}
+
+@keyframes attackAnim {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.3); }
+}
+
+/* ===== ZONE LABELS ===== */
+.zone-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 2px;
+}
+
+.zone-label.player {
+  color: #4488ff;
+}
+
+.zone-label.enemy {
+  color: #ff4444;
+}
+
+.zone-label.middle {
+  color: #888;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 210px;
+}
+
+/* ===== UNIT BUTTONS ===== */
+.unit-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.unit-btn:hover,
+.unit-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #0a1530;
+}
+
+.unit-btn .unit-icon {
+  font-size: 20px;
+  width: 28px;
+  text-align: center;
+}
+
+.unit-info {
+  text-align: left;
+}
+
+.unit-info .unit-name {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.unit-info .unit-stats {
+  font-size: 9px;
+  color: var(--dim);
+}
+
+.unit-cost {
+  margin-left: auto;
+  font-size: 11px;
+  color: #ffcc00;
+}
+
+.gold-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #ffcc00;
+}
+
+/* ===== ARMY HP BARS ===== */
+.army-hp {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.army-hp-label {
+  font-size: 10px;
+  width: 70px;
+}
+
+.hp-track {
+  flex: 1;
+  height: 12px;
+  background: #1a1a2a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hp-track-fill {
+  height: 100%;
+  transition: width 0.5s;
+  border-radius: 2px;
+}
+
+.player-hp {
+  background: linear-gradient(90deg, #4488ff, #00ffcc);
+}
+
+.enemy-hp {
+  background: linear-gradient(90deg, #ff4444, #ff8800);
+}
+
+/* ===== GAME LOG ===== */
+.log {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 2px;
+  width: 100%;
+  max-height: 110px;
+  overflow-y: auto;
+  font-size: 11px;
+}
+
+.log-entry {
+  padding: 1px 0;
+  color: var(--dim);
+}
+
+.log-entry.player {
+  color: #4488ff;
+}
+
+.log-entry.enemy {
+  color: #ff4444;
+}
+
+.log-entry.important {
+  color: #ffcc00;
+}
+
+/* ===== WINNER OVERLAY ===== */
+.winner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.winner-overlay.show {
+  display: flex;
+}
+
+.winner-box {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  padding: 32px 48px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.winner-box h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.winner-box p {
+  color: var(--dim);
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.winner-box .next-btn {
+  background: #44cc44;
+  border-color: #44cc44;
+  color: #000;
+  margin-bottom: 8px;
+  width: 100%;
+}

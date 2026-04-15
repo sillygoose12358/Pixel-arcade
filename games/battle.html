@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Battle Tactics</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/battle.css">
+</head>
+<body>
+<nav><a href="../index.html">← BACK</a><span>/</span><span>⚔️ Battle Tactics</span><button class="help-btn" onclick="document.getElementById('helpModal').classList.add('open')">❓ HOW TO PLAY</button></nav>
+<h1>BATTLE TACTICS</h1>
+<p class="subtitle">Deploy soldiers in your zone, then fight!</p>
+
+<div class="game-wrap">
+  <div class="phase-banner" id="phaseBanner">PHASE 1: DEPLOY YOUR SOLDIERS</div>
+
+  <div class="main-layout">
+    <div>
+      <div class="army-hp">
+        <div class="army-hp-label" style="color:#4488ff">👤 YOU</div>
+        <div class="hp-track"><div class="hp-track-fill player-hp" id="playerHpBar" style="width:100%"></div></div>
+        <span style="font-size:10px;color:#4488ff;width:60px;text-align:right" id="playerHpText">10/10</span>
+      </div>
+      <div class="army-hp">
+        <div class="army-hp-label" style="color:#ff4444">🤖 ENEMY</div>
+        <div class="hp-track"><div class="hp-track-fill enemy-hp" id="enemyHpBar" style="width:100%"></div></div>
+        <span style="font-size:10px;color:#ff4444;width:60px;text-align:right" id="enemyHpText">10/10</span>
+      </div>
+
+      <div class="zone-label enemy">▲ ENEMY ZONE (rows 1-2)</div>
+      <div class="battlefield-wrap">
+        <div class="battlefield" id="battlefield"></div>
+      </div>
+      <div class="zone-label player">▼ YOUR ZONE (rows 5-6)</div>
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="panel-title">💰 GOLD</div>
+        <div class="gold-display">⚡ <span id="goldDisplay">12</span> gold</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">⚔️ SELECT UNIT</div>
+        <div id="unitButtons"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🎮 ACTIONS</div>
+        <button class="action-btn" id="fightBtn" onclick="startFight()" disabled>⚔️ START BATTLE!</button>
+        <button class="action-btn" onclick="newGame()">🔄 NEW GAME</button>
+        <div style="margin-top:8px;font-size:10px;color:var(--dim);">Click your zone cells to place units</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div class="winner-overlay" id="winnerOverlay">
+  <div class="winner-box">
+    <h2 id="winnerTitle">VICTORY!</h2>
+    <p id="winnerDesc"></p>
+    <button class="action-btn next-btn" id="nextLevelBtn" onclick="nextLevel()" style="display:none">▶ NEXT LEVEL</button>
+    <button class="action-btn" id="retryBtn" onclick="retryLevel()">TRY AGAIN</button>
+  </div>
+</div>
+
+<div class="help-overlay" id="helpModal">
+  <div class="help-box">
+    <div class="help-header">
+      <span class="help-title">⚔️ HOW TO PLAY</span>
+      <button class="help-close" onclick="document.getElementById('helpModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="help-content">
+      <h2>OBJECTIVE</h2>
+      <p>Command your army to wipe out all enemy forces! Battle across 10 increasingly brutal levels to prove yourself the ultimate tactician.</p>
+
+      <h2>PHASE 1 — DEPLOY</h2>
+      <ul>
+        <li>Select a unit type from the sidebar panel</li>
+        <li>Click any cell in the <b style="color:#4488ff">BLUE ZONE</b> (bottom 2 rows) to place it</li>
+        <li>Click a placed unit to remove it and get your gold back</li>
+        <li>When your army is ready, press <b>⚔️ START BATTLE!</b></li>
+      </ul>
+
+      <h2>PHASE 2 — BATTLE</h2>
+      <p>Sit back and watch! Each turn, every unit automatically attacks the nearest enemy in range. If no enemies are close, armies march toward each other until they clash.</p>
+
+      <h2>UNIT ROSTER</h2>
+      <table>
+        <tr><th>UNIT</th><th>COST</th><th>HP</th><th>ATK</th><th>RANGE</th><th>BEST FOR</th></tr>
+        <tr><td>🗡️ Swordsman</td><td>2💰</td><td>3</td><td>2</td><td>1</td><td>Cheap early filler</td></tr>
+        <tr><td>🏹 Archer</td><td>3💰</td><td>2</td><td>2</td><td>3</td><td>Safe ranged damage</td></tr>
+        <tr><td>🛡️ Knight</td><td>4💰</td><td>5</td><td>1</td><td>1</td><td>Front-line tank</td></tr>
+        <tr><td>🔮 Mage</td><td>5💰</td><td>2</td><td>3</td><td>2</td><td>High burst damage</td></tr>
+        <tr><td>💣 Cannon</td><td>6💰</td><td>2</td><td>4</td><td>4</td><td>Long-range devastation</td></tr>
+      </table>
+
+      <h2>STRATEGY TIPS</h2>
+      <div class="tip">Place Knights in the front row to soak up hits while Archers and Cannons safely attack from behind.</div>
+      <ul>
+        <li>Early levels: a few Swordsmen will do the job</li>
+        <li>Mid levels: mix Knights + Archers for a balanced force</li>
+        <li>Late levels: a Cannon or two can turn the tide instantly</li>
+        <li>You have 10 levels total — the enemy gets stronger every time!</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="../js/battle.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ===================================
+   HUB STYLES - Index Page Only
+   ===================================
+
+   Styles specific to the main game hub (index.html).
+   Includes: game card grid, stars animation, logo, and decorations.
+*/
+
+/* ===== STARS BACKGROUND ===== */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--d) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(18px, 4vw, 36px);
+  background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  animation: logoGlow 3s ease-in-out infinite;
+  line-height: 1.4;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px #00ffcc88);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px #ff00aa88);
+  }
+}
+
+header .subtitle {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 12px;
+  letter-spacing: 3px;
+}
+
+/* ===== GAME CARD GRID ===== */
+.grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+/* ===== GAME CARDS ===== */
+.game-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--glow1, #00ffcc22), var(--glow2, #ff00aa22));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.game-card:hover {
+  border-color: var(--highlight, var(--accent1));
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px var(--shadow, #00ffcc44);
+}
+
+.game-card:hover::before {
+  opacity: 1;
+}
+
+.card-banner {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--banner-bg);
+}
+
+.card-banner .icon {
+  position: relative;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--highlight, var(--accent1));
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+.play-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--highlight, var(--accent1));
+  color: var(--highlight, var(--accent1));
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.game-card:hover .play-btn {
+  background: var(--highlight, var(--accent1));
+  color: var(--bg);
+}
+
+/* ===== CARD THEMES (Each game has its own accent color) ===== */
+:root {
+  --accent1: #00ffcc;  /* Pixel Art - cyan */
+  --accent2: #ff00aa;  /* Coloring - magenta */
+  --accent3: #ffcc00;  /* UNO - yellow */
+  --accent4: #4488ff;  /* Battle - blue */
+}
+
+.card-pixel {
+  --highlight: #00ffcc;
+  --glow1: #00ffcc22;
+  --glow2: #00ffcc11;
+  --shadow: #00ffcc44;
+  --banner-bg: linear-gradient(135deg, #001a15, #003025);
+}
+
+.card-color {
+  --highlight: #ff00aa;
+  --glow1: #ff00aa22;
+  --glow2: #aa008822;
+  --shadow: #ff00aa44;
+  --banner-bg: linear-gradient(135deg, #1a0015, #300025);
+}
+
+.card-uno {
+  --highlight: #ffcc00;
+  --glow1: #ffcc0022;
+  --glow2: #ff880022;
+  --shadow: #ffcc0044;
+  --banner-bg: linear-gradient(135deg, #1a1500, #302500);
+}
+
+.card-battle {
+  --highlight: #4488ff;
+  --glow1: #4488ff22;
+  --glow2: #0044ff22;
+  --shadow: #4488ff44;
+  --banner-bg: linear-gradient(135deg, #000e1a, #001530);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== PIXEL STRIP DECORATION ===== */
+.pixel-strip {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding: 16px;
+  flex-wrap: wrap;
+}
+
+.px {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  animation: pxblink var(--d) infinite;
+}
+
+@keyframes pxblink {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}

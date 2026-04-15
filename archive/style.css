@@ -1,0 +1,77 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.home {
+    background-color: #483D8B; /* Dark Slate Blue - a dark purple */
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.home h1 {
+    color: #FFFFFF;
+}
+
+.home nav {
+    flex-grow: 1;
+    display: flex;
+}
+
+.home nav a {
+    background-color: #FFFFFF;
+    color: #483D8B;
+}
+
+.home nav a.pixel-art-btn {
+    background-color: #D6EBFF; /* Lighter Blue */
+}
+
+.home nav a.coloring-pages-btn {
+    background-color: #FDFFD5; /* Light Butter Yellow */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    margin: 0 auto; /* Center the container */
+}
+
+nav li {
+    display: flex;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    font-size: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+main {
+    text-align: center;
+    margin-top: 40px;
+}

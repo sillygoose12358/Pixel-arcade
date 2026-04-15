@@ -1,0 +1,103 @@
+/* ===================================
+   PIXEL ART GAME STYLES
+   ===================================
+
+   Styles specific to the Pixel Art game.
+   Includes: canvas wrapper, color palette, drawing tools, sidebar.
+*/
+
+/* ===== GAME LAYOUT ===== */
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 0 16px 40px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* ===== CANVAS ===== */
+.canvas-wrap {
+  background: var(--card);
+  border: 2px solid var(--border);
+  padding: 12px;
+  border-radius: 2px;
+}
+
+canvas#pixelCanvas {
+  display: block;
+  image-rendering: pixelated;  /* Makes pixels crisp, not blurry */
+  cursor: crosshair;
+  border: 1px solid #333;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 220px;
+}
+
+/* ===== COLOR PALETTE ===== */
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);  /* 8 colors per row */
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.swatch.active,
+.swatch:hover {
+  border-color: #fff;
+  transform: scale(1.15);
+}
+
+/* Custom color picker row */
+.custom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Current color display */
+#currentSwatch {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+}
+
+#currentHex {
+  font-size: 11px;
+}
+
+/* ===== TOOLS ===== */
+.tool-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Brush size display */
+.size-display {
+  font-size: 11px;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* ===== ACCENT COLOR (Cyan for Pixel Art) ===== */
+:root {
+  --accent: #00ffcc;
+}

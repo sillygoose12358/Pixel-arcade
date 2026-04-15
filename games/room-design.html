@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 Room Design</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/room-design.css">
+</head>
+<body>
+<nav><a href="../index.html">← BACK</a><span>/</span><span>🏠 Room Design</span><button class="help-btn" onclick="document.getElementById('helpModal').classList.add('open')">❓ HOW TO PLAY</button></nav>
+<h1>ROOM DESIGN</h1>
+<p class="subtitle">Design your dream bedroom!</p>
+
+<div class="game-wrap">
+  <div class="main-area">
+    <div class="room-container">
+      <canvas id="roomCanvas" width="600" height="500"></canvas>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="panel">
+      <div class="panel-title">🛋️ FURNITURE</div>
+      <div class="furniture-grid" id="furnitureGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">🎨 ACTIONS</div>
+      <button class="action-btn accent-btn" onclick="openModal()">✏️ CUSTOM</button>
+      <button class="action-btn" onclick="undoPlace()">↩ UNDO</button>
+      <button class="action-btn" onclick="clearRoom()">🗑️ CLEAR ROOM</button>
+      <button class="action-btn" onclick="saveRoom()">💾 SAVE DESIGN</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">ℹ️ INSTRUCTIONS</div>
+      <div class="instructions">
+        <p>1. Click a furniture item</p>
+        <p>2. Click in room to place it</p>
+        <p>3. Drag items to move them</p>
+        <p>4. Click placed item to rotate it</p>
+        <p>5. ↩ UNDO to remove last placed</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM FURNITURE MODAL -->
+<div id="customModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">✏️ CUSTOMIZE</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-tabs">
+      <button class="tab-btn active" id="tabCreate" onclick="switchTab('create')">➕ NEW</button>
+      <button class="tab-btn" id="tabRepaint" onclick="switchTab('repaint')">🎨 REPAINT</button>
+    </div>
+
+    <!-- CREATE NEW FURNITURE TAB -->
+    <div id="createTab" class="tab-content">
+      <div class="form-row">
+        <label class="form-label">NAME</label>
+        <input class="form-input" type="text" id="customName" maxlength="10" placeholder="e.g. SOFA">
+      </div>
+      <div class="form-row">
+        <label class="form-label">COLOR</label>
+        <input class="form-color" type="color" id="customColor" value="#9966ff">
+      </div>
+      <div class="form-row">
+        <label class="form-label">SIZE</label>
+        <div class="size-btns">
+          <button class="size-btn active" id="sizeSmall" onclick="setCustomSize('small')">SMALL</button>
+          <button class="size-btn" id="sizeMedium" onclick="setCustomSize('medium')">MEDIUM</button>
+          <button class="size-btn" id="sizeLarge" onclick="setCustomSize('large')">LARGE</button>
+        </div>
+      </div>
+      <button class="modal-action-btn" onclick="addCustomFurniture()">➕ ADD TO PALETTE</button>
+    </div>
+
+    <!-- REPAINT TAB -->
+    <div id="repaintTab" class="tab-content" style="display:none">
+      <p class="repaint-info">Pick a color, then click any furniture in the room to paint it.</p>
+      <div class="form-row">
+        <label class="form-label">COLOR</label>
+        <input class="form-color" type="color" id="repaintColor" value="#ff6644">
+      </div>
+      <button class="modal-action-btn" id="repaintToggle" onclick="toggleRepaintMode()">🎨 START REPAINTING</button>
+      <p class="repaint-status" id="repaintStatus"></p>
+    </div>
+  </div>
+</div>
+
+<div class="help-overlay" id="helpModal">
+  <div class="help-box">
+    <div class="help-header">
+      <span class="help-title">🏠 HOW TO PLAY</span>
+      <button class="help-close" onclick="document.getElementById('helpModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="help-content">
+      <h2>WELCOME TO ROOM DESIGN</h2>
+      <p>Drag and drop furniture to build your perfect dream bedroom. There are no rules — just your imagination!</p>
+
+      <h2>PLACING FURNITURE</h2>
+      <ul>
+        <li>Click any furniture piece in the right panel to select it</li>
+        <li>Click anywhere inside the room to drop it there</li>
+        <li>You must re-click a palette item to place another copy</li>
+        <li>Click <b>✋ DESELECT</b> to stop placing without adding anything</li>
+      </ul>
+
+      <h2>MOVING & REMOVING</h2>
+      <ul>
+        <li>Click and drag any placed piece to slide it around the room</li>
+        <li>Dragged pieces move in front of everything they overlap</li>
+        <li>Press <b>DELETE</b> on your keyboard to remove the last placed piece</li>
+        <li>Click <b>🗑️ CLEAR ROOM</b> to wipe everything and start fresh</li>
+      </ul>
+
+      <h2>CUSTOM FURNITURE</h2>
+      <p>Click the <b>✏️ CUSTOM</b> button to open the customize panel:</p>
+      <ul>
+        <li><b>➕ NEW</b> — Type a name, pick a color, choose Small / Medium / Large, and add it to your palette as a new piece</li>
+        <li><b>🎨 REPAINT</b> — Pick a color, then click any placed furniture in the room to tint it that color</li>
+      </ul>
+
+      <h2>TIPS</h2>
+      <div class="tip">Place the rug down first — furniture looks much cozier sitting on top of it!</div>
+      <ul>
+        <li>Push the bed and wardrobe against the walls to open up floor space</li>
+        <li>Use custom furniture to add things the palette doesn't have — TV, sofa, piano, anything!</li>
+        <li>Click <b>💾 SAVE DESIGN</b> to download your finished room as a PNG image</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="../js/room-design.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🃏 UNO</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/uno.css">
+</head>
+<body>
+<nav><a href="../index.html">← BACK</a><span>/</span><span>🃏 UNO</span><button class="help-btn" onclick="document.getElementById('helpModal').classList.add('open')">❓ HOW TO PLAY</button></nav>
+<h1>UNO</h1>
+<div class="game-area" id="gameArea" data-players="2">
+  <div class="status-bar">
+    <div class="status-item turn" id="turnLabel">Your Turn</div>
+    <div class="status-item">Direction: <b id="dirLabel">→</b></div>
+    <div class="status-item">Deck: <b id="deckCount">0</b> cards</div>
+    <button class="btn" onclick="newGame()">NEW GAME</button>
+    <button class="btn" id="diffBtn" onclick="cycleDifficulty()">DIFFICULTY: MEDIUM</button>
+  </div>
+
+  <div class="play-field">
+    <div id="opponentTop" class="opponent-zone opp-top"></div>
+    <div class="play-field-mid">
+      <div id="opponentLeft" class="opponent-zone opp-side opp-left"></div>
+      <div class="table-area">
+        <div class="pile">
+          <div class="pile-label">DRAW PILE</div>
+          <div class="draw-pile" onclick="drawCard()" id="drawPile">
+            <div class="card back"><div class="uno-back-inner"><span class="uno-back-text">UNO</span></div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="direction-indicator" id="dirArrow">↻</div>
+          <div class="color-indicator" id="colorInd"></div>
+        </div>
+        <div class="pile">
+          <div class="pile-label">DISCARD</div>
+          <div id="discardPile"></div>
+        </div>
+      </div>
+      <div id="opponentRight" class="opponent-zone opp-side opp-right"></div>
+    </div>
+    <div class="opponent-area">
+      <div class="area-label">👤 YOUR HAND (<span id="playerCount">0</span> cards) — <button class="uno-btn" id="unoBtn" onclick="callUno()" style="padding:4px 10px;font-size:7px;">UNO!</button> <button class="btn" id="skipBtn" onclick="skipTurn()" style="padding:4px 10px;font-size:7px;display:none;">SKIP TURN</button></div>
+      <div class="cards-row" id="playerCards"></div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div class="overlay" id="colorOverlay">
+  <div class="color-picker">
+    <h3>CHOOSE A COLOR</h3>
+    <div class="color-choices">
+      <div class="color-choice" style="background:#ff4444" onclick="chooseColor('red')"></div>
+      <div class="color-choice" style="background:#4488ff" onclick="chooseColor('blue')"></div>
+      <div class="color-choice" style="background:#44cc44" onclick="chooseColor('green')"></div>
+      <div class="color-choice" style="background:#ffcc00" onclick="chooseColor('yellow')"></div>
+    </div>
+  </div>
+</div>
+
+<div class="winner-overlay" id="winnerOverlay">
+  <div class="winner-box">
+    <h2 id="winnerTitle">YOU WIN!</h2>
+    <p id="winnerDesc">Congratulations!</p>
+    <button class="btn" onclick="newGame();document.getElementById('winnerOverlay').classList.remove('show')">PLAY AGAIN</button>
+  </div>
+</div>
+
+<div class="help-overlay" id="helpModal">
+  <div class="help-box">
+    <div class="help-header">
+      <span class="help-title">🃏 HOW TO PLAY</span>
+      <button class="help-close" onclick="document.getElementById('helpModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="help-content">
+      <h2>OBJECTIVE</h2>
+      <p>Be the first player to get rid of every card in your hand. The last one holding cards loses!</p>
+
+      <h2>TAKING A TURN</h2>
+      <ul>
+        <li>Play a card that matches the top of the discard pile by <b>COLOR</b> or <b>NUMBER</b></li>
+        <li>If you have no matching card, click the <b>DRAW PILE</b> to take one</li>
+        <li>If the drawn card is playable, you may play it immediately or skip your turn</li>
+        <li>Wild cards can be played at any time!</li>
+      </ul>
+
+      <h2>SPECIAL CARDS</h2>
+      <ul>
+        <li>🚫 <b>SKIP</b> — Your opponent loses their next turn entirely</li>
+        <li>🔄 <b>REVERSE</b> — Flips the play direction (no effect in a 2-player game)</li>
+        <li>➕ <b>DRAW TWO</b> — Opponent draws 2 cards and loses their turn</li>
+        <li>🌈 <b>WILD</b> — Play on anything! Choose any color you want</li>
+        <li>💀 <b>WILD DRAW FOUR</b> — Choose a color AND opponent draws 4 cards. Only legal when you have no card matching the current color!</li>
+      </ul>
+
+      <h2>THE UNO RULE ⚠️</h2>
+      <div class="tip">When you play down to ONE card, you MUST press the <b>UNO!</b> button before the timer runs out. Forget it and you'll draw 2 penalty cards as punishment. Don't get caught!</div>
+
+      <h2>TIPS</h2>
+      <ul>
+        <li>Save Wild and +4 cards for desperate moments when you're stuck</li>
+        <li>Stack +2 cards to bury your opponent in draws</li>
+        <li>Watch the AI's card count — if they get low, play a Skip or +2 to block them</li>
+        <li>Change color to one the AI likely can't match using a Wild</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="../js/uno.js"></script>
+</body>
+</html>

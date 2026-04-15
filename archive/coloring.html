@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🖌️ Coloring Pages</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/coloring.css">
+</head>
+<body>
+<nav><a href="../index.html">← BACK</a><span>/</span><span>🖌️ Coloring Pages</span></nav>
+<h1>COLORING PAGES</h1>
+<p class="subtitle">Click regions to fill with color</p>
+
+<div class="app">
+  <div class="canvas-wrap">
+    <canvas id="colorCanvas" width="480" height="480"></canvas>
+  </div>
+  <div class="sidebar">
+    <div class="panel">
+      <div class="panel-title">🎨 COLORS</div>
+      <div class="palette" id="palette"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+        <input type="color" id="customColor" value="#ff00aa">
+        <button class="tool-btn" onclick="setColor(document.getElementById('customColor').value)">CUSTOM</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">🖌 TOOLS</div>
+      <div>
+        <button class="tool-btn active" id="tool-fill" onclick="setTool('fill')">🪣 Fill</button>
+        <button class="tool-btn" id="tool-brush" onclick="setTool('brush')">✏️ Brush</button>
+        <button class="tool-btn" id="tool-erase" onclick="setTool('erase')">⬜ Erase</button>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Brush Size: <span id="bDisplay">12</span>px</label>
+        <input type="range" id="bSize" min="4" max="40" value="12">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">📖 PAGES</div>
+      <div id="pageButtons"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">💾 SAVE</div>
+      <button class="action-btn" onclick="savePage()">💾 SAVE PNG</button>
+      <button class="action-btn" onclick="resetPage()" style="border-color:#ff4444;color:#ff4444;" onmouseover="this.style.background='#ff4444';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='#ff4444'">🗑 RESET</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/coloring.js"></script>
+</body>
+</html>

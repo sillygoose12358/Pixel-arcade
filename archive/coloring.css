@@ -1,0 +1,87 @@
+/* ===================================
+   COLORING PAGES GAME STYLES
+   ===================================
+
+   Styles specific to the Coloring Pages game.
+   Includes: white canvas, circular swatches, page buttons, brush controls.
+*/
+
+/* ===== ACCENT COLOR (Magenta for Coloring) ===== */
+:root {
+  --accent: #ff00aa;
+}
+
+/* ===== GAME LAYOUT ===== */
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 0 16px 40px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* ===== CANVAS (White background for coloring pages) ===== */
+.canvas-wrap {
+  background: #fff;  /* White background for coloring pages */
+  border: 2px solid var(--border);
+  padding: 8px;
+  border-radius: 2px;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 220px;
+}
+
+/* ===== COLOR PALETTE (6 columns, circular swatches) ===== */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;  /* Circular swatches for coloring */
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.15s;
+}
+
+.swatch.active,
+.swatch:hover {
+  border-color: #fff;
+  transform: scale(1.2);
+}
+
+/* ===== PAGE SELECTION BUTTONS ===== */
+.page-btn {
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  margin: 3px;
+}
+
+.page-btn.active,
+.page-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

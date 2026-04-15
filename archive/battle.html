@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Battle Tactics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+  :root{--bg:#0a0a0f;--card:#12121a;--border:#2a2a3a;--accent:#4488ff;--text:#e0e0f0;--dim:#6666aa;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px);pointer-events:none;z-index:9999;}
+  nav{width:100%;background:var(--card);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:16px;}
+  nav a{color:var(--accent);text-decoration:none;font-family:'Press Start 2P',monospace;font-size:9px;}
+  nav span{color:var(--dim);font-size:12px;}
+  h1{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--accent);margin:16px 0 4px;text-align:center;}
+  .subtitle{color:var(--dim);font-size:11px;margin-bottom:14px;}
+  .game-wrap{width:100%;max-width:960px;padding:0 14px 40px;display:flex;flex-direction:column;gap:12px;align-items:center;}
+  /* Phase banner */
+  .phase-banner{background:var(--card);border:2px solid var(--accent);padding:10px 24px;border-radius:2px;font-family:'Press Start 2P',monospace;font-size:10px;color:var(--accent);text-align:center;width:100%;}
+  /* Layout */
+  .main-layout{display:flex;flex-wrap:wrap;gap:14px;width:100%;justify-content:center;}
+  /* Battlefield */
+  .battlefield-wrap{background:var(--card);border:2px solid var(--border);padding:10px;border-radius:2px;}
+  .battlefield{display:grid;gap:2px;background:#0d0d0d;}
+  .cell{
+    width:52px;height:52px;background:#111820;border:1px solid #1a2030;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    cursor:pointer;position:relative;transition:background .12s;
+    border-radius:2px;
+  }
+  .cell:hover{background:#1a2840;}
+  .cell.player-zone{background:#001830;border-color:#004488;}
+  .cell.enemy-zone{background:#1a0000;border-color:#440000;}
+  .cell.occupied{cursor:default;}
+  .cell .hp-bar{position:absolute;bottom:2px;left:3px;right:3px;height:3px;background:#ff2222;border-radius:1px;transition:.3s;}
+  .cell .hp-fill{height:100%;background:#44ff44;border-radius:1px;transition:width .3s;}
+  .cell.shaking{animation:shake .3s ease;}
+  .cell.dying{animation:deathAnim .5s forwards;}
+  .cell.attacking{animation:attackAnim .4s ease;}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  @keyframes deathAnim{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0.1)}}
+  @keyframes attackAnim{0%,100%{transform:none}50%{transform:scale(1.3)}}
+  .zone-label{font-family:'Press Start 2P',monospace;font-size:7px;text-align:center;padding:4px;border-radius:2px;}
+  .zone-label.player{color:#4488ff;}
+  .zone-label.enemy{color:#ff4444;}
+  .zone-label.middle{color:#888;}
+  /* Sidebar */
+  .sidebar{display:flex;flex-direction:column;gap:12px;min-width:210px;}
+  .panel{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:2px;}
+  .panel-title{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--accent);margin-bottom:10px;}
+  .unit-btn{
+    width:100%;padding:8px 12px;background:transparent;border:1px solid var(--border);
+    color:var(--text);font-family:'Share Tech Mono',monospace;font-size:12px;
+    cursor:pointer;border-radius:2px;transition:.15s;margin-bottom:6px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .unit-btn:hover,.unit-btn.active{border-color:var(--accent);color:var(--accent);background:#0a1530;}
+  .unit-btn .unit-icon{font-size:20px;width:28px;text-align:center;}
+  .unit-info{text-align:left;}
+  .unit-info .unit-name{font-size:11px;font-weight:bold;}
+  .unit-info .unit-stats{font-size:9px;color:var(--dim);}
+  .unit-cost{margin-left:auto;font-size:11px;color:#ffcc00;}
+  .gold-display{font-family:'Press Start 2P',monospace;font-size:11px;color:#ffcc00;}
+  .action-btn{width:100%;padding:8px;background:transparent;border:1px solid var(--accent);color:var(--accent);font-family:'Press Start 2P',monospace;font-size:8px;cursor:pointer;border-radius:2px;transition:.15s;margin-bottom:6px;}
+  .action-btn:hover:not(:disabled){background:var(--accent);color:var(--bg);}
+  .action-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .action-btn.red{border-color:#ff4444;color:#ff4444;}
+  .action-btn.red:hover:not(:disabled){background:#ff4444;color:#fff;}
+  /* Log */
+  .log{background:var(--card);border:1px solid var(--border);padding:10px 14px;border-radius:2px;width:100%;max-height:110px;overflow-y:auto;font-size:11px;}
+  .log-entry{padding:1px 0;color:var(--dim);}
+  .log-entry.player{color:#4488ff;}
+  .log-entry.enemy{color:#ff4444;}
+  .log-entry.important{color:#ffcc00;}
+  /* HP bars */
+  .army-hp{display:flex;gap:8px;align-items:center;width:100%;margin:4px 0;}
+  .army-hp-label{font-size:10px;width:70px;}
+  .hp-track{flex:1;height:12px;background:#1a1a2a;border-radius:2px;overflow:hidden;}
+  .hp-track-fill{height:100%;transition:width .5s;border-radius:2px;}
+  .player-hp{background:linear-gradient(90deg,#4488ff,#00ffcc);}
+  .enemy-hp{background:linear-gradient(90deg,#ff4444,#ff8800);}
+  /* Winner */
+  .winner-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:2000;}
+  .winner-overlay.show{display:flex;}
+  .winner-box{background:var(--card);border:2px solid var(--accent);padding:32px 48px;border-radius:4px;text-align:center;}
+  .winner-box h2{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--accent);margin-bottom:12px;}
+  .winner-box p{color:var(--dim);margin-bottom:20px;font-size:12px;}
+</style>
+</head>
+<body>
+<nav><a href="index.html">← BACK</a><span>/</span><span>⚔️ Battle Tactics</span></nav>
+<h1>BATTLE TACTICS</h1>
+<p class="subtitle">Deploy soldiers in your zone, then fight!</p>
+
+<div class="game-wrap">
+  <div class="phase-banner" id="phaseBanner">PHASE 1: DEPLOY YOUR SOLDIERS</div>
+
+  <div class="main-layout">
+    <div>
+      <div class="army-hp">
+        <div class="army-hp-label" style="color:#4488ff">👤 YOU</div>
+        <div class="hp-track"><div class="hp-track-fill player-hp" id="playerHpBar" style="width:100%"></div></div>
+        <span style="font-size:10px;color:#4488ff;width:60px;text-align:right" id="playerHpText">10/10</span>
+      </div>
+      <div class="army-hp">
+        <div class="army-hp-label" style="color:#ff4444">🤖 ENEMY</div>
+        <div class="hp-track"><div class="hp-track-fill enemy-hp" id="enemyHpBar" style="width:100%"></div></div>
+        <span style="font-size:10px;color:#ff4444;width:60px;text-align:right" id="enemyHpText">10/10</span>
+      </div>
+
+      <div class="zone-label enemy">▲ ENEMY ZONE (rows 1-2)</div>
+      <div class="battlefield-wrap">
+        <div class="battlefield" id="battlefield"></div>
+      </div>
+      <div class="zone-label player">▼ YOUR ZONE (rows 5-6)</div>
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="panel-title">💰 GOLD</div>
+        <div class="gold-display">⚡ <span id="goldDisplay">12</span> gold</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">⚔️ SELECT UNIT</div>
+        <div id="unitButtons"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🎮 ACTIONS</div>
+        <button class="action-btn" id="fightBtn" onclick="startFight()" disabled>⚔️ START BATTLE!</button>
+        <button class="action-btn" onclick="newGame()">🔄 NEW GAME</button>
+        <div style="margin-top:8px;font-size:10px;color:var(--dim);">Click your zone cells to place units</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div class="winner-overlay" id="winnerOverlay">
+  <div class="winner-box">
+    <h2 id="winnerTitle">VICTORY!</h2>
+    <p id="winnerDesc"></p>
+    <button class="action-btn" onclick="newGame();document.getElementById('winnerOverlay').classList.remove('show')">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script>
+const COLS=8, ROWS=6;
+const PLAYER_ROWS=[4,5]; // 0-indexed
+const ENEMY_ROWS=[0,1];
+
+const UNITS = [
+  {id:'sword',name:'Swordsman',icon:'🗡️',hp:3,atk:2,range:1,cost:2,color:'#4488ff'},
+  {id:'archer',name:'Archer',icon:'🏹',hp:2,atk:2,range:3,cost:3,color:'#44cc88'},
+  {id:'knight',name:'Knight',icon:'🛡️',hp:5,atk:1,range:1,cost:4,color:'#aaaaff'},
+  {id:'mage',name:'Mage',icon:'🔮',hp:2,atk:3,range:2,cost:5,color:'#cc44ff'},
+  {id:'cannon',name:'Cannon',icon:'💣',hp:2,atk:4,range:4,cost:6,color:'#ff8800'},
+];
+
+let grid=[], gold=12, phase='deploy', selectedUnit=null, battleInterval=null;
+let playerHpPool=10, enemyHpPool=10;
+
+function newGame(){
+  clearInterval(battleInterval);
+  grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+  gold=12;
+  phase='deploy';
+  selectedUnit=UNITS[0].id;
+  playerHpPool=10;enemyHpPool=10;
+  document.getElementById('log').innerHTML='';
+  document.getElementById('fightBtn').disabled=false;
+  log('Deploy your soldiers in the BLUE zone (bottom 2 rows), then press START BATTLE!','important');
+  // Place enemy soldiers
+  placeEnemyAI();
+  updateGold();
+  renderBattlefield();
+  renderUnits();
+  document.getElementById('phaseBanner').textContent='PHASE 1: DEPLOY YOUR SOLDIERS';
+  document.getElementById('phaseBanner').style.borderColor='var(--accent)';
+  updateHpBars();
+}
+
+function placeEnemyAI(){
+  let budget=14;
+  const attempts=30;
+  for(let a=0;a<attempts&&budget>0;a++){
+    const r=ENEMY_ROWS[Math.floor(Math.random()*ENEMY_ROWS.length)];
+    const c=Math.floor(Math.random()*COLS);
+    if(grid[r][c]) continue;
+    const afford=UNITS.filter(u=>u.cost<=budget);
+    if(!afford.length) break;
+    const u=afford[Math.floor(Math.random()*afford.length)];
+    grid[r][c]={...u,owner:'enemy',maxHp:u.hp,id:u.id+'-e-'+a};
+    budget-=u.cost;
+  }
+}
+
+function renderBattlefield(){
+  const bf=document.getElementById('battlefield');
+  bf.style.gridTemplateColumns=`repeat(${COLS},52px)`;
+  bf.innerHTML='';
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const cell=document.createElement('div');
+      cell.className='cell';
+      cell.id=`cell-${r}-${c}`;
+      if(ENEMY_ROWS.includes(r)) cell.classList.add('enemy-zone');
+      if(PLAYER_ROWS.includes(r)) cell.classList.add('player-zone');
+      const unit=grid[r][c];
+      if(unit){
+        cell.classList.add('occupied');
+        cell.textContent=unit.icon;
+        cell.style.fontSize='24px';
+        if(unit.owner==='player') cell.style.filter='drop-shadow(0 0 6px #4488ff)';
+        else cell.style.filter='drop-shadow(0 0 6px #ff4444)';
+        // HP bar
+        const bar=document.createElement('div');bar.className='hp-bar';
+        const fill=document.createElement('div');fill.className='hp-fill';
+        fill.style.width=(unit.hp/unit.maxHp*100)+'%';
+        bar.appendChild(fill);cell.appendChild(bar);
+      } else {
+        if(PLAYER_ROWS.includes(r)&&phase==='deploy'){
+          cell.onclick=()=>placeUnit(r,c);
+          cell.title='Click to place unit';
+        }
+      }
+      bf.appendChild(cell);
+    }
+  }
+}
+
+function renderUnits(){
+  const el=document.getElementById('unitButtons');
+  el.innerHTML='';
+  UNITS.forEach(u=>{
+    const b=document.createElement('button');
+    b.className='unit-btn'+(selectedUnit===u.id?' active':'');
+    b.disabled=phase!=='deploy';
+    b.innerHTML=`<span class="unit-icon">${u.icon}</span><div class="unit-info"><div class="unit-name">${u.name}</div><div class="unit-stats">HP:${u.hp} ATK:${u.atk} RNG:${u.range}</div></div><span class="unit-cost">💰${u.cost}</span>`;
+    b.onclick=()=>{selectedUnit=u.id;renderUnits();};
+    el.appendChild(b);
+  });
+}
+
+function placeUnit(r,c){
+  if(phase!=='deploy') return;
+  if(grid[r][c]){
+    // Remove unit
+    const u=grid[r][c];
+    gold+=u.cost;
+    grid[r][c]=null;
+    updateGold();renderBattlefield();
+    log(`Removed ${u.name}. Got ${u.cost} gold back.`);
+    return;
+  }
+  const uDef=UNITS.find(u=>u.id===selectedUnit);
+  if(!uDef){log('Select a unit first!','important');return;}
+  if(gold<uDef.cost){log(`Not enough gold! Need ${uDef.cost}, have ${gold}.`,'important');return;}
+  grid[r][c]={...uDef,owner:'player',maxHp:uDef.hp,id:uDef.id+'-p-'+r+'-'+c};
+  gold-=uDef.cost;
+  updateGold();renderBattlefield();
+  log(`Placed ${uDef.name} at position (${c+1},${ROWS-r})`,'player');
+}
+
+function updateGold(){document.getElementById('goldDisplay').textContent=gold;}
+
+function countUnits(owner){return grid.flat().filter(c=>c&&c.owner===owner).length;}
+
+function startFight(){
+  if(countUnits('player')===0){log('Place at least one soldier!','important');return;}
+  phase='battle';
+  document.getElementById('fightBtn').disabled=true;
+  document.getElementById('phaseBanner').textContent='PHASE 2: BATTLE!';
+  document.getElementById('phaseBanner').style.borderColor='#ff4444';
+  renderUnits();
+  log('⚔️ BATTLE BEGINS!','important');
+  battleInterval=setInterval(battleTick,900);
+}
+
+function battleTick(){
+  // Each unit attacks nearest enemy in range
+  let anyAction=false;
+  const attacks=[];
+
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const unit=grid[r][c];
+      if(!unit) continue;
+      const targets=findTargets(unit,r,c);
+      if(targets.length>0){
+        const t=targets[0];
+        attacks.push({attacker:{r,c,unit},target:t});
+        anyAction=true;
+      }
+    }
+  }
+
+  if(!anyAction){
+    // Move units toward enemies
+    moveUnits();
+  } else {
+    // Resolve attacks
+    attacks.forEach(({attacker,target})=>{
+      const tu=grid[target.r][target.c];
+      if(!tu) return;
+      tu.hp-=attacker.unit.atk;
+      const cellId=`cell-${attacker.r}-${attacker.c}`;
+      const targetCellId=`cell-${target.r}-${target.c}`;
+      const attackerEl=document.getElementById(cellId);
+      const targetEl=document.getElementById(targetCellId);
+      if(attackerEl){attackerEl.classList.add('attacking');setTimeout(()=>attackerEl.classList.remove('attacking'),400);}
+      if(targetEl){targetEl.classList.add('shaking');setTimeout(()=>targetEl.classList.remove('shaking'),300);}
+      log(`${attacker.unit.icon}${attacker.unit.name} attacks ${tu.icon}${tu.name} for ${attacker.unit.atk} dmg (${tu.hp}/${tu.maxHp} HP left)`, attacker.unit.owner);
+      if(tu.hp<=0){
+        const dyingEl=document.getElementById(targetCellId);
+        if(dyingEl){dyingEl.classList.add('dying');}
+        setTimeout(()=>{grid[target.r][target.c]=null;},450);
+        log(`💀 ${tu.name} was destroyed!`, tu.owner==='player'?'enemy':'player');
+      }
+    });
+  }
+
+  // Update HP pools based on army strength
+  const pCount=countUnits('player');
+  const eCount=countUnits('enemy');
+  const pMax=10,eMax=10;
+  playerHpPool=Math.max(0,Math.round((pCount/Math.max(1,pCount+eCount))*pMax*2-eCount));
+  enemyHpPool=Math.max(0,Math.round((eCount/Math.max(1,pCount+eCount))*eMax*2-pCount));
+  playerHpPool=Math.min(10,Math.max(0,pCount>0?10-Math.floor(eCount*1.2):0));
+  enemyHpPool=Math.min(10,Math.max(0,eCount>0?10-Math.floor(pCount*1.2):0));
+  updateHpBars();
+
+  setTimeout(renderBattlefield,450);
+
+  // Check win condition
+  setTimeout(()=>{
+    if(countUnits('enemy')===0||countUnits('player')===0){
+      clearInterval(battleInterval);
+      const playerWon=countUnits('enemy')===0&&countUnits('player')>0;
+      const tie=countUnits('enemy')===0&&countUnits('player')===0;
+      setTimeout(()=>endGame(tie?'tie':playerWon?'player':'enemy'),500);
+    }
+  },500);
+}
+
+function moveUnits(){
+  // Move player units up, enemy units down
+  const moves=[];
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const unit=grid[r][c];
+      if(!unit) continue;
+      const dr=unit.owner==='player'?-1:1;
+      const nr=r+dr;
+      if(nr<0||nr>=ROWS) continue;
+      if(!grid[nr][c]) moves.push({r,c,nr,nc:c});
+    }
+  }
+  moves.forEach(({r,c,nr,nc})=>{
+    if(!grid[nr][nc]&&grid[r][c]){
+      grid[nr][nc]=grid[r][c];
+      grid[r][c]=null;
+    }
+  });
+  if(moves.length>0) log('Armies advance...','important');
+  renderBattlefield();
+}
+
+function findTargets(unit,r,c){
+  const results=[];
+  const enemy=unit.owner==='player'?'enemy':'player';
+  for(let tr=0;tr<ROWS;tr++){
+    for(let tc=0;tc<COLS;tc++){
+      const t=grid[tr][tc];
+      if(!t||t.owner!==enemy) continue;
+      const dist=Math.abs(tr-r)+Math.abs(tc-c);
+      if(dist<=unit.range) results.push({r:tr,c:tc,dist});
+    }
+  }
+  return results.sort((a,b)=>a.dist-b.dist);
+}
+
+function updateHpBars(){
+  const ph=Math.max(0,countUnits('player'));
+  const eh=Math.max(0,countUnits('enemy'));
+  const pMax=8,eMax=8;
+  document.getElementById('playerHpBar').style.width=(ph/pMax*100)+'%';
+  document.getElementById('enemyHpBar').style.width=(eh/eMax*100)+'%';
+  document.getElementById('playerHpText').textContent=ph+'/'+pMax;
+  document.getElementById('enemyHpText').textContent=eh+'/'+eMax;
+}
+
+function endGame(winner){
+  document.getElementById('phaseBanner').textContent='BATTLE OVER!';
+  const overlay=document.getElementById('winnerOverlay');
+  if(winner==='player'){
+    document.getElementById('winnerTitle').textContent='🏆 VICTORY!';
+    document.getElementById('winnerDesc').textContent='Your army crushed the enemy!';
+    document.getElementById('phaseBanner').style.borderColor='#44ff44';
+    log('🏆 YOU WIN! Your army is victorious!','important');
+  } else if(winner==='enemy'){
+    document.getElementById('winnerTitle').textContent='💀 DEFEAT!';
+    document.getElementById('winnerDesc').textContent='Your army was defeated. Try a different strategy!';
+    document.getElementById('phaseBanner').style.borderColor='#ff4444';
+    log('💀 DEFEAT! The enemy army wins.','important');
+  } else {
+    document.getElementById('winnerTitle').textContent='⚔️ TIE!';
+    document.getElementById('winnerDesc').textContent='Both armies wiped each other out!';
+    log('⚔️ MUTUAL DESTRUCTION! Both armies were wiped out.','important');
+  }
+  setTimeout(()=>overlay.classList.add('show'),800);
+}
+
+function log(msg,cls=''){
+  const l=document.getElementById('log');
+  const e=document.createElement('div');
+  e.className='log-entry '+(cls||'');
+  e.textContent='> '+msg;
+  l.appendChild(e);
+  l.scrollTop=l.scrollHeight;
+}
+
+newGame();
+</script>
+</body>
+</html>

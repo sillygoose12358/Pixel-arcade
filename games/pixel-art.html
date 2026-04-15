@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Pixel Art</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/pixel-art.css">
+</head>
+<body>
+<nav><a href="../index.html">← BACK</a><span>/</span><span>🎨 Pixel Art Studio</span><button class="help-btn" onclick="document.getElementById('helpModal').classList.add('open')">❓ HOW TO PLAY</button></nav>
+<h1>PIXEL ART STUDIO</h1>
+<p class="subtitle">Paint pixel-perfect masterpieces</p>
+
+<div class="app">
+  <div class="canvas-wrap">
+    <canvas id="pixelCanvas"></canvas>
+  </div>
+  <div class="sidebar">
+    <div class="panel">
+      <div class="panel-title">🎨 COLOR PALETTE</div>
+      <div class="color-palette" id="palette"></div>
+      <div class="custom-row">
+        <label style="margin:0;font-size:11px;">Custom:</label>
+        <input type="color" id="customColor" value="#00ffcc">
+        <button class="tool-btn" onclick="setColor(document.getElementById('customColor').value)">USE</button>
+      </div>
+      <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;border:2px solid #fff;border-radius:2px;" id="currentSwatch"></div>
+        <span style="font-size:11px;" id="currentHex">#00ffcc</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">🛠 TOOLS</div>
+      <div class="tool-row">
+        <button class="tool-btn active" id="tool-draw" onclick="setTool('draw')">✏️ Draw</button>
+        <button class="tool-btn" id="tool-erase" onclick="setTool('erase')">⬜ Erase</button>
+        <button class="tool-btn" id="tool-fill" onclick="setTool('fill')">🪣 Fill</button>
+        <button class="tool-btn" id="tool-eyedrop" onclick="setTool('eyedrop')">💧 Pick</button>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Brush Size: <span class="size-display" id="brushDisplay">1</span></label>
+        <input type="range" id="brushSize" min="1" max="8" value="1">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">📐 CANVAS SIZE</div>
+      <select id="canvasSize" onchange="resizeCanvas()">
+        <option value="16">16×16 (tiny)</option>
+        <option value="32" selected>32×32 (small)</option>
+        <option value="48">48×48 (medium)</option>
+        <option value="64">64×64 (large)</option>
+      </select>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">💾 ACTIONS</div>
+      <button class="action-btn" onclick="saveImage()">💾 SAVE PNG</button>
+      <button class="action-btn" onclick="undoLast()">↩️ UNDO</button>
+      <button class="action-btn" onclick="redoLast()">↪️ REDO</button>
+      <button class="action-btn red" onclick="clearCanvas()">🗑 CLEAR ALL</button>
+    </div>
+  </div>
+</div>
+
+<div class="help-overlay" id="helpModal">
+  <div class="help-box">
+    <div class="help-header">
+      <span class="help-title">🎨 HOW TO PLAY</span>
+      <button class="help-close" onclick="document.getElementById('helpModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="help-content">
+      <h2>WELCOME TO PIXEL ART STUDIO</h2>
+      <p>Create stunning pixel art on a grid canvas one square at a time. Express yourself — draw characters, landscapes, logos, or anything you can imagine!</p>
+
+      <h2>TOOLS</h2>
+      <ul>
+        <li>✏️ <b>Draw</b> — Paint pixels with your chosen color. Hold and drag to paint continuously.</li>
+        <li>⬜ <b>Erase</b> — Remove pixels, turning them back to white.</li>
+        <li>🪣 <b>Fill</b> — Flood-fill an entire connected area with one color instantly.</li>
+        <li>💧 <b>Pick</b> — Click any pixel on the canvas to steal its exact color.</li>
+      </ul>
+
+      <h2>BRUSH SIZE</h2>
+      <p>Drag the slider from 1 to 8 to paint with bigger or smaller brushes. A size-1 brush draws a single pixel. A size-4 brush paints a 4×4 block.</p>
+
+      <h2>CANVAS SIZE</h2>
+      <ul>
+        <li>16×16 — Tiny, great for game sprites and icons</li>
+        <li>32×32 — Small, perfect for characters and symbols</li>
+        <li>48×48 — Medium, good for detailed scenes</li>
+        <li>64×64 — Large, for your most ambitious work!</li>
+      </ul>
+
+      <h2>TIPS</h2>
+      <div class="tip">Use Undo (↩) and Redo (↪) freely — experimenting is part of the process!</div>
+      <ul>
+        <li>Start with a small canvas (16×16) to get the feel for pixel art</li>
+        <li>Use the color picker to create custom colors not in the palette</li>
+        <li>Fill large background areas first, then add details on top</li>
+        <li>Save your art as a PNG to share or use in other projects</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="../js/pixel-art.js"></script>
+</body>
+</html>
